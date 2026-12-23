@@ -1,0 +1,74 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #fff;
+}
+
+main {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+header, section {
+  margin-bottom: 24px;
+}
+
+section {
+  border-top: 1px solid #ccc;
+  padding-top: 12px;
+}
+
+h1 { font-size: 26px; }
+h2 { font-size: 20px; }
+
+.auth-form { max-width: 400px; }
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+label, small { display: block; }
+label { margin: 12px 0 4px; }
+small { margin-top: 4px; }
+
+input, textarea, button {
+  font: inherit;
+  padding: 7px;
+  border: 1px solid #999;
+  border-radius: 2px;
+}
+
+input, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+}
+
+button { cursor: pointer; background: #eee; }
+button:disabled { cursor: default; opacity: 0.6; }
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+form .actions { margin-top: 12px; }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; }
+.filters > div { flex: 1 1 160px; }
+.error { color: #a00000; }
+.hint { color: #555; font-size: 14px; }
+.table-wrapper { margin-top: 16px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+td.actions { display: table-cell; white-space: nowrap; }
+td button { margin-right: 4px; }
+td, dd { overflow-wrap: anywhere; }
+dt { font-weight: bold; margin-top: 10px; }
+dd { margin: 4px 0; }
+.description { white-space: pre-wrap; }
