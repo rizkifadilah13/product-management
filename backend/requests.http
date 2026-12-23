@@ -1,0 +1,65 @@
+@baseUrl = http://127.0.0.1:18080
+@token = paste-the-login-token-here
+@productId = 1
+
+### Check that the server is running.
+GET {{baseUrl}}/api/health
+
+### Create an account. Change the email if it is already registered.
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Log in, then copy accessToken into the token variable above.
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+### Create a product. Copy its id into productId above.
+POST {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "description": "USB keyboard",
+  "price": 250000.50
+}
+
+### List products.
+GET {{baseUrl}}/api/products
+Authorization: Bearer {{token}}
+
+### Search by name and price range.
+GET {{baseUrl}}/api/products?name=keyboard&minPrice=100000&maxPrice=300000
+Authorization: Bearer {{token}}
+
+### Get one product.
+GET {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### Edit the product.
+PUT {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Mechanical keyboard",
+  "description": "Updated product",
+  "price": 275000.00
+}
+
+### Delete the product.
+DELETE {{baseUrl}}/api/products/{{productId}}
+Authorization: Bearer {{token}}
+
+### This request should return 401 because it has no token.
+GET {{baseUrl}}/api/products
