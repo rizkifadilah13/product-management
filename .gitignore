@@ -1,0 +1,22 @@
+.idea/
+.vscode/
+.work/
+.gradle-user-home/
+**/.gradle/
+**/build/
+**/data/
+**/node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+*.log
+*.iml
+*.mv.db
+*.trace.db
+
+# Local study notes
+/docs/BACA-KODE.md
+/docs/PENJELASAN-BACKEND.md
+/docs/PENDEKATAN.md
+/docs/FRONTEND.md
